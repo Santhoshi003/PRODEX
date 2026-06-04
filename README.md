@@ -1,78 +1,101 @@
-# ProDex -- Smart Product Aggregator
+# ProDex – AI-Powered Smart Product Aggregator
 
-ProDex is a web application that helps users search for products from
-multiple e-commerce platforms in one place.\
-Users can search using **text, voice, or images**, making product
-discovery faster and easier.
+ProDex is a web application that enables users to discover products from multiple e-commerce platforms through a single interface. By supporting **text, voice, and image-based search**, ProDex simplifies product discovery and enhances the online shopping experience.
 
-------------------------------------------------------------------------
+---
+
+## Demo Video
+
+🎥 Demo: https://drive.google.com/file/d/1XI8lI6PjPyFhi8p2VLxzC35XA0yX1IfL/view
+
+---
 
 ## Features
 
--   **Text Search**
-    -   Users can type a product name and search across platforms like
-        Amazon, Flipkart, Myntra, etc.
-    -   Uses SERP API to fetch real-time product results.
--   **Voice Search**
-    -   Users can speak the product name using the microphone.
-    -   Implemented using the WebKit Speech Recognition API.
--   **Image Search**
-    -   Users can upload a product image.
-    -   The system processes the image and finds visually similar
-        products.
--   **Virtual Try-On**
-    -   Users can upload their photo and preview how apparel items look
-        on them.
-    -   Implemented using Google Vertex AI and Google Cloud Storage.
--   **Wishlist**
-    -   Users can save products to a wishlist for later viewing.
--   **Chatbot Support**
-    -   A simple chatbot helps users with product search and queries.
+### 🔍 Text Search
+- Search for products using keywords.
+- Retrieves results from multiple e-commerce platforms such as Amazon, Flipkart, Myntra, Ajio, and Etsy.
+- Powered by SERP API for real-time product information.
 
-------------------------------------------------------------------------
+### 🎙️ Voice Search
+- Search products using voice commands.
+- Converts speech into text using the WebKit Speech Recognition API.
+- Provides a hands-free search experience.
+
+### 🖼️ Image Search
+- Upload an image to find visually similar products.
+- Processes the image and generates a product description for search.
+
+### 👗 Virtual Try-On
+- Preview apparel items before purchasing.
+- Users upload their photo and generate a virtual try-on image.
+- Implemented using Google Vertex AI and Google Cloud Storage.
+
+### ❤️ Wishlist
+- Save favorite products for future reference.
+- Access and manage saved products easily.
+
+### 🤖 AI Chatbot Assistance
+- Interactive chatbot for product discovery and shopping-related queries.
+- Helps users navigate features and refine searches.
+
+---
 
 ## Tech Stack
 
-**Frontend** - HTML - Tailwind CSS - JavaScript
+### Frontend
+- HTML
+- Tailwind CSS
+- JavaScript
 
-**Backend** - Python - Flask
+### Backend
+- Python
+- Flask
 
-**APIs & Cloud Services** - SERP API (Product search) - Google Cloud
-Storage (Image storage) - Google Vertex AI (Virtual try-on)
+### APIs & Cloud Services
+- SERP API (Product Search)
+- Google Cloud Storage (Image Storage)
+- Google Vertex AI (Virtual Try-On)
 
-------------------------------------------------------------------------
+---
 
 ## Project Workflow
 
-### 1. User Search Input
-The user searches for a product using **text, voice, or an image upload**.
+### 1. Product Search
+Users initiate a search through:
+- Text input
+- Voice input
+- Image upload
 
-### 2. Input Processing
-- **Text input:** Sent directly to the backend.
-- **Voice input:** Converted into text using **WebKit Speech Recognition**, then processed as a normal search query.
-- **Image input:** The uploaded image is analyzed and converted into a **textual product description**, which is then used as a search query.
+### 2. Query Processing
+- **Text Search:** Sent directly to the backend.
+- **Voice Search:** Converted into text using WebKit Speech Recognition and processed as a standard search query.
+- **Image Search:** The uploaded image is analyzed and converted into a textual product description for searching.
 
-### 3. Backend Request Handling
-The processed search query is sent to the **Flask backend**, which prepares the search parameters.
+### 3. Backend Processing
+The Flask backend receives the processed query and prepares search parameters for product retrieval.
 
-### 4. Product Retrieval
-The backend calls **SERP API** to fetch product results from multiple e-commerce platforms such as **Amazon, Flipkart, Myntra, Ajio, Etsy**, and others.
+### 4. Multi-Platform Product Retrieval
+The backend communicates with the SERP API to collect product listings from multiple e-commerce platforms, including:
+- Amazon
+- Flipkart
+- Myntra
+- Ajio
+- Etsy
 
 ### 5. Filtering and Sorting
-The retrieved products are refined based on user-selected filters, including:
+Users can refine search results using:
+- Maximum price range
+- Preferred shopping platforms
+- Sorting options such as price and relevance
 
-- **Maximum price range**
-- **Preferred shopping platforms** (Amazon, Myntra, Ajio, Etsy, etc.)
-- **Sorting options** such as price or relevance
+### 6. Results Display
+The filtered products are returned to the frontend and displayed in a user-friendly interface.
 
-### 6. Displaying Results
-The filtered products are returned to the frontend and displayed to the user.
+### 7. Virtual Try-On
+For apparel products:
+1. The user uploads a personal photo.
+2. The selected product image is processed.
+3. Google Vertex AI generates a virtual try-on preview showing the user wearing the selected item.
 
-### 7. Virtual Try-On Feature
-If the user wants to see how an apparel item looks on them, they can select the **Virtual Try-On** option.
-
-- The user uploads their photo.
-- The system processes the user's image and the selected product image.
-- Using **Google Vertex AI**, a new image is generated showing the user wearing the selected dress.
-
-------------------------------------------------------------------------
+---
